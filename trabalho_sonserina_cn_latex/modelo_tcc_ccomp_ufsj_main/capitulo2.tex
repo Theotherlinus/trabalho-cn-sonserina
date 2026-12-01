@@ -1,0 +1,118 @@
+\section{Modelos matemáticos e métodos numéricos}
+
+\subsection{Desafio 3: crescimento das plantas}
+
+Seja $P(t)$ a população de plantas no instante $t$. O crescimento
+é descrito pelo modelo logístico:
+
+\begin{equation}
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right),
+\qquad P(0)=P_0,
+\label{eq:logistica}
+\end{equation}
+
+com $r=0{,}8$ dia$^{-1}$, $K=1000$ plantas, $P_0=50$ plantas e
+$0\leq t\leq20$ dias. Assume-se taxa de crescimento constante,
+capacidade fixa da estufa e população tratada como uma grandeza
+contínua.
+
+Para avaliar os resultados numéricos, utiliza-se como referência
+a solução analítica do modelo. Nesse caso, a população atinge
+90\% da capacidade da estufa em aproximadamente
+$t_{90}=6{,}4271$ dias.
+
+\subsubsection{Método de Euler}
+
+O método de Euler aproxima a solução de uma EDO utilizando a
+inclinação calculada no início de cada passo. Para uma equação
+do tipo $y'=f(t,y)$, a atualização é dada por:
+
+\begin{equation}
+y_{n+1}=y_n+hf(t_n,y_n).
+\label{eq:euler}
+\end{equation}
+
+É um método de primeira ordem, com erro global proporcional a
+$h$. Assim, a redução do passo tende a diminuir o erro
+aproximadamente na mesma proporção
+\cite{burden2016,chapra2016}.
+
+\subsubsection{Método de Runge--Kutta de quarta ordem}
+
+O método RK4 utiliza quatro avaliações da inclinação em cada
+passo, combinadas por uma média ponderada:
+
+\begin{align}
+k_1 &= f(t_n,y_n), \\
+k_2 &= f\left(t_n+\frac{h}{2},y_n+\frac{hk_1}{2}\right), \\
+k_3 &= f\left(t_n+\frac{h}{2},y_n+\frac{hk_2}{2}\right), \\
+k_4 &= f(t_n+h,y_n+hk_3), \\
+y_{n+1} &= y_n+\frac{h}{6}(k_1+2k_2+2k_3+k_4).
+\label{eq:rk4}
+\end{align}
+
+Por ser um método de quarta ordem, seu erro global é
+proporcional a $h^4$ \cite{burden2016,chapra2016}.
+O instante em que a população atinge 900 plantas é estimado
+por interpolação linear entre os pontos numéricos que envolvem
+esse limiar.
+
+\subsection{Desafio 8: área do Lago Negro}
+
+A largura da região de interesse é representada pela função:
+
+\begin{equation}
+f(x)=20+5\sin(0{,}3x)+2\cos(0{,}6x),
+\label{eq:funcao_lago}
+\end{equation}
+
+em metros, para $0\leq x\leq100$. A área é calculada pela
+integral definida:
+
+\begin{equation}
+A=\int_0^{100}f(x)\,dx.
+\label{eq:integral}
+\end{equation}
+
+O valor de referência obtido pela integração analítica é
+aproximadamente $2013{,}0798$ m$^2$. Esse resultado é utilizado
+para calcular os erros das aproximações numéricas.
+
+\subsubsection{Regra dos Trapézios composta}
+
+A regra dos Trapézios aproxima a função por segmentos de reta
+em cada subintervalo. Dividindo $[a,b]$ em $n$ partes iguais,
+com $h=(b-a)/n$, a aproximação é:
+
+\begin{equation}
+T_n=\frac{h}{2}
+\left[
+f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)
+\right].
+\label{eq:trapezios}
+\end{equation}
+
+O erro global da regra composta é proporcional a $h^2$
+\cite{ruggiero1996,chapra2016}.
+
+\subsubsection{Regra de Simpson composta}
+
+A regra de Simpson aproxima a função por parábolas em pares de
+subintervalos, exigindo que $n$ seja par. Sua expressão é:
+
+\begin{equation}
+S_n=\frac{h}{3}
+\left[
+f(x_0)
++4\sum_{\substack{i=1\\i\text{ ímpar}}}^{n-1}f(x_i)
++2\sum_{\substack{i=2\\i\text{ par}}}^{n-2}f(x_i)
++f(x_n)
+\right].
+\label{eq:simpson}
+\end{equation}
+
+O erro global da regra composta é proporcional a $h^4$
+\cite{ruggiero1996,chapra2016}. Apesar dessa maior ordem de
+precisão, uma quantidade insuficiente de subintervalos pode
+comprometer a aproximação, especialmente quando a função
+apresenta oscilações.

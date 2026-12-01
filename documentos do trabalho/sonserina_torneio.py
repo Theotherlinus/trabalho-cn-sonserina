@@ -4,15 +4,28 @@ Implementacao didatica com Euler, RK4, trapezios e Simpson.
 """
 
 import os
+import matplotlib
+
+matplotlib.use("Agg")
+
 import numpy as np
 import matplotlib.pyplot as plt
+
+
+def _numero_passos(t0, tf, h):
+    if h <= 0 or tf <= t0:
+        raise ValueError("h deve ser positivo e tf deve ser maior que t0")
+    n = int(round((tf - t0) / h))
+    if n < 1:
+        raise ValueError("o intervalo deve conter pelo menos um passo")
+    return n
 
 
 # ------------------------------------------------------------
 # Metodo de Euler para y' = f(t, y)
 # ------------------------------------------------------------
 def euler(f, t0, y0, tf, h):
-    n = int(round((tf - t0) / h))
+    n = _numero_passos(t0, tf, h)
     t = np.linspace(t0, tf, n + 1)
     y = np.zeros(n + 1)
     y[0] = y0
@@ -27,7 +40,7 @@ def euler(f, t0, y0, tf, h):
 # Metodo de Runge-Kutta de quarta ordem
 # ------------------------------------------------------------
 def rk4(f, t0, y0, tf, h):
-    n = int(round((tf - t0) / h))
+    n = _numero_passos(t0, tf, h)
     t = np.linspace(t0, tf, n + 1)
     y = np.zeros(n + 1)
     y[0] = y0
@@ -58,8 +71,8 @@ def tempo_de_atingimento(t, y, alvo):
 # Regras de integracao
 # ------------------------------------------------------------
 def trapezio(f, a, b, n):
-    if n < 1:
-        raise ValueError("n deve ser pelo menos 1")
+    if int(n) != n or n < 1:
+        raise ValueError("n deve ser um inteiro positivo")
     h = (b - a) / n
     x = np.linspace(a, b, n + 1)
     soma_interna = 0.0
@@ -69,10 +82,8 @@ def trapezio(f, a, b, n):
 
 
 def simpson(f, a, b, n):
-    if n < 2:
-        raise ValueError("n deve ser pelo menos 2")
-    if n % 2 != 0:
-        n = n + 1
+    if int(n) != n or n < 2 or n % 2 != 0:
+        raise ValueError("n deve ser um inteiro par maior ou igual a 2")
     h = (b - a) / n
     x = np.linspace(a, b, n + 1)
     soma_impar = 0.0
@@ -87,16 +98,18 @@ def simpson(f, a, b, n):
 
 def erro_relativo(valor, referencia):
     if referencia == 0:
-        return 0.0
+        raise ValueError("a referência deve ser diferente de zero")
     return abs(valor - referencia) / abs(referencia) * 100.0
 
 
-def tabelar_edo(t, euler_y, rk4_y, intervalo, nome):
+def tabelar_edo(t, euler_y, rk4_y, exata, intervalo, nome):
     indices = np.unique(np.linspace(0, len(t) - 1, intervalo, dtype=int))
     print("\nTabela selecionada - " + nome)
-    print("  Tempo       Euler          RK4")
+    print("  Tempo       Euler          RK4          Referencia    Erro Euler   Erro RK4")
     for i in indices:
-        print("{:7.1f} {:14.6f} {:14.6f}".format(t[i], euler_y[i], rk4_y[i]))
+        print("{:7.1f} {:14.6f} {:14.6f} {:14.6f} {:12.6f} {:10.6f}".format(
+            t[i], euler_y[i], rk4_y[i], exata[i],
+            abs(euler_y[i] - exata[i]), abs(rk4_y[i] - exata[i])))
 
 
 def principal():
@@ -113,7 +126,7 @@ def principal():
     def solucao_logistica(t):
         return K / (1.0 + (K / P0 - 1.0) * np.exp(-r * t))
 
-    h = 0.1
+    h = 0.5
     t_e, P_e = euler(f_logistica, 0.0, P0, 20.0, h)
     t_r, P_r = rk4(f_logistica, 0.0, P0, 20.0, h)
     P_exata = solucao_logistica(t_r)
@@ -131,10 +144,23 @@ def principal():
     print("Tempo Euler para 90% de K: {:.6f} dias".format(tempo_e))
     print("Tempo RK4 para 90% de K:   {:.6f} dias".format(tempo_r))
     print("Tempo exato:               {:.6f} dias".format(tempo_exato))
-    tabelar_edo(t_r, P_e, P_r, 9, "População das plantas")
+    tabelar_edo(t_r, P_e, P_r, P_exata, 11, "População das plantas")
+
+    print("\nComparacao de passos para o Desafio 3")
+    print("h       t90 Euler   t90 RK4     Erro max. Euler   Erro max. RK4")
+    for h_i in [1.0, 0.5, 0.25, 0.1, 0.01]:
+        t_i, P_e_i = euler(f_logistica, 0.0, P0, 20.0, h_i)
+        _, P_r_i = rk4(f_logistica, 0.0, P0, 20.0, h_i)
+        P_exata_i = solucao_logistica(t_i)
+        print("{:<5.2f} {:11.4f} {:10.4f} {:16.6f} {:15.9f}".format(
+            h_i,
+            tempo_de_atingimento(t_i, P_e_i, alvo),
+            tempo_de_atingimento(t_i, P_r_i, alvo),
+            np.max(np.abs(P_e_i - P_exata_i)),
+            np.max(np.abs(P_r_i - P_exata_i))))
 
     plt.figure(figsize=(9, 6))
-    plt.plot(t_e, P_e, "o", markevery=20, markersize=3, label="Euler", alpha=0.7)
+    plt.plot(t_e, P_e, "o-", markevery=4, markersize=3, label="Euler", alpha=0.7)
     plt.plot(t_r, P_r, "-", linewidth=2.2, label="RK4")
     plt.plot(t_r, P_exata, "--", linewidth=1.5, label="Solucao analitica")
     plt.axhline(alvo, color="darkgreen", linestyle=":", label="90% da capacidade")
@@ -151,31 +177,31 @@ def principal():
     def lago(x):
         return 20.0 + 5.0*np.sin(0.3*x) + 2.0*np.cos(0.6*x)
 
-    h_valores = [10, 5, 2, 1, 0.5]
+    n_valores = [10, 20, 50, 100, 200, 1000]
     print("\n" + "=" * 72)
     print("SONSERINA - DESAFIO 8: ÁREA ENCANTADA DO LAGO NEGRO")
     print("=" * 72)
 
     resultados = []
-    for h_i in h_valores:
-        n = int(round(100.0 / h_i))
-        if n % 2 != 0:
-            n += 1
+    for n in n_valores:
+        h_i = 100.0 / n
         trap = trapezio(lago, 0.0, 100.0, n)
         simp = simpson(lago, 0.0, 100.0, n)
         resultados.append((h_i, n, trap, simp))
-        print("h={:<4.1f} n={:<4d}  Trapezio={:.8f}  Simpson={:.8f}".format(h_i, n, trap, simp))
 
     # Solucao exata da integral desta funcao
     area_exata = (20.0*100.0
                    + (5.0/0.3)*(1.0 - np.cos(0.3*100.0))
                    + (2.0/0.6)*np.sin(0.6*100.0))
 
-    trap_ref = trapezio(lago, 0.0, 100.0, 1000)
-    simp_ref = simpson(lago, 0.0, 100.0, 1000)
     print("Area exata: {:.8f} m^2".format(area_exata))
-    print("Trapezio (ref. fina): {:.8f} m^2 | erro relativo {:.6f}%".format(trap_ref, erro_relativo(trap_ref, area_exata)))
-    print("Simpson (ref. fina):  {:.8f} m^2 | erro relativo {:.6f}%".format(simp_ref, erro_relativo(simp_ref, area_exata)))
+    print("n      h (m)   Trapezios (m^2)  Erro T       Simpson (m^2)   Erro S")
+    for h_i, n, trap, simp in resultados:
+        print("{:<6d} {:<7.3f} {:<16.8f} {:<12.8f} {:<16.8f} {:.8f}".format(
+            n, h_i, trap, abs(trap - area_exata), simp, abs(simp - area_exata)))
+    print("Erro relativo para h=0,1 m: trapezios={:.8f}% | Simpson={:.8f}%".format(
+        erro_relativo(resultados[-1][2], area_exata),
+        erro_relativo(resultados[-1][3], area_exata)))
 
     x_plot = np.linspace(0.0, 100.0, 1000)
     y_plot = lago(x_plot)
@@ -193,16 +219,15 @@ def principal():
 
     # Grafico de convergencia
     hs = np.array([item[0] for item in resultados])
-    trap_vals = np.array([item[2] for item in resultados])
-    simp_vals = np.array([item[3] for item in resultados])
+    trap_errors = np.array([abs(item[2] - area_exata) for item in resultados])
+    simp_errors = np.array([abs(item[3] - area_exata) for item in resultados])
     plt.figure(figsize=(9, 6))
-    plt.plot(hs, trap_vals, "o-", label="Trapezios")
-    plt.plot(hs, simp_vals, "s-", label="Simpson")
-    plt.axhline(area_exata, color="darkred", linestyle="--", label="Solucao exata")
+    plt.loglog(hs, trap_errors, "o-", label="Trapezios")
+    plt.loglog(hs, simp_errors, "s-", label="Simpson")
     plt.gca().invert_xaxis()
     plt.xlabel("Passo h (m)")
-    plt.ylabel("Área aproximada (m²)")
-    plt.title("Convergência das integrais")
+    plt.ylabel("Erro absoluto (m²)")
+    plt.title("Convergencia dos erros de integracao")
     plt.grid(True, alpha=0.3)
     plt.legend()
     plt.tight_layout()

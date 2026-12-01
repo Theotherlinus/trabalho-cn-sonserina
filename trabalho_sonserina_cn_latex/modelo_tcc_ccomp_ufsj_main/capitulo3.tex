@@ -1,0 +1,143 @@
+\section{Resultados e discussão}
+
+\subsection{Crescimento das plantas}
+
+A Tabela 1 compara as aproximações obtidas pelos métodos de
+Euler e RK4, utilizando passo $h=0{,}5$ dia, com a solução de
+referência. O RK4 apresenta erros consideravelmente menores,
+principalmente durante o período de crescimento mais acelerado.
+Enquanto o erro de Euler chega a aproximadamente 82 plantas
+nos instantes apresentados, o erro do RK4 permanece inferior
+a 0,05 planta.
+
+\begin{table}[htbp]
+\centering
+\caption{População de plantas e erros absolutos para $h=0{,}5$ dia}
+\label{tab:populacao}
+\small
+\begin{tabular}{rrrrrr}
+\hline
+$t$ (dias) & Euler & RK4 & Referência & Erro Euler & Erro RK4 \\
+\hline
+0  & 50,000   & 50,000   & 50,000   & 0,000  & 0,000 \\
+2  & 173,927  & 206,757  & 206,781  & 32,854 & 0,024 \\
+4  & 481,829  & 563,498  & 563,545  & 81,716 & 0,047 \\
+6  & 837,860  & 864,745  & 864,779  & 26,919 & 0,034 \\
+8  & 973,131  & 969,379  & 969,397  & 3,734  & 0,018 \\
+10 & 996,378  & 993,660  & 993,667  & 2,711  & 0,007 \\
+14 & 999,939  & 999,740  & 999,740  & 0,200  & 0,001 \\
+20 & 1000,000 & 999,998  & 999,998  & 0,002  & 0,000 \\
+\hline
+\end{tabular}
+\fonte{Elaborada pelos autores.}
+\end{table}
+
+A Figura 1 apresenta o crescimento calculado pelos dois métodos.
+A proximidade entre a curva do RK4 e a solução de referência
+evidencia sua maior precisão para o mesmo tamanho de passo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figuras/sonserina_plantas.png}
+\caption{Crescimento logístico aproximado por Euler e RK4.}
+\label{fig:plantas}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+A Tabela 2 mostra a influência do tamanho do passo na estimativa
+do instante em que a população atinge 90\% da capacidade da
+estufa e no erro máximo observado. Com $h=0{,}5$ dia, Euler
+estima esse instante em 6,6014 dias, enquanto o RK4 obtém
+6,4368 dias, valor mais próximo da referência de 6,4271 dias.
+
+\begin{table}[htbp]
+\centering
+\caption{Influência do passo na estimativa do limiar e no erro máximo da EDO}
+\label{tab:convergencia_edo}
+\small
+\begin{tabular}{rrrrr}
+\hline
+$h$ (dia) & $t_{90}$ Euler & $t_{90}$ RK4 &
+Erro máx. Euler & Erro máx. RK4 \\
+\hline
+1,00 & 6,8165 & 6,5129 & 155,96 & 0,613 \\
+0,50 & 6,6014 & 6,4368 & 81,72  & 0,047 \\
+0,25 & 6,5075 & 6,4312 & 41,17  & 0,0033 \\
+0,10 & 6,4598 & 6,4277 & 16,56  & 0,00009 \\
+0,01 & 6,4303 & 6,4271 & 1,66   & $9\times10^{-9}$ \\
+\hline
+\end{tabular}
+\fonte{Elaborada pelos autores.}
+\end{table}
+
+A redução do passo diminui os erros dos dois métodos, mas o
+RK4 apresenta uma convergência mais rápida. Esse comportamento
+é compatível com suas ordens de precisão: primeira ordem para
+Euler e quarta ordem para RK4.
+
+\subsection{Área do Lago Negro}
+
+A Tabela 3 apresenta as aproximações da área pelas regras
+compostas dos Trapézios e de Simpson para diferentes números
+de subintervalos. O valor de referência é
+$2013{,}0798$ m$^2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Área aproximada e erros absolutos para diferentes malhas}
+\label{tab:area}
+\small
+\begin{tabular}{rrrrrr}
+\hline
+$n$ & $h$ (m) & Trapézios (m$^2$) & Erro T (m$^2$) &
+Simpson (m$^2$) & Erro S (m$^2$) \\
+\hline
+10   & 10,0 & 2022,8826 & 9,8029 & 2122,4129 & 109,3332 \\
+20   & 5,0  & 2011,2400 & 1,8397 & 2007,3592 & 5,7206 \\
+50   & 2,0  & 2012,7793 & 0,3005 & 2013,0763 & 0,0035 \\
+100  & 1,0  & 2013,0046 & 0,0752 & 2013,0797 & 0,0001 \\
+200  & 0,5  & 2013,0610 & 0,0188 & 2013,0798 & 0,000006 \\
+1000 & 0,1  & 2013,0790 & 0,0008 & 2013,0798 & 0,00000001 \\
+\hline
+\end{tabular}
+\fonte{Elaborada pelos autores.}
+\end{table}
+
+Um resultado relevante ocorre com $n=10$, quando Simpson
+apresenta erro maior que o dos Trapézios. Isso acontece porque
+o passo de 10 m é próximo do período do termo
+$2\cos(0{,}6x)$, de aproximadamente 10,47 m. Com poucos pontos
+por oscilação, a malha não representa adequadamente o
+comportamento da função.
+
+A Figura 2 apresenta o perfil da região do lago e a aproximação
+pela regra dos Trapézios com $n=10$, ilustrando a influência
+da discretização na representação da função.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figuras/sonserina_lago.png}
+\caption{Perfil da região do Lago Negro e aproximação pela regra dos Trapézios com $n=10$.}
+\label{fig:lago}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+Com o refinamento da malha, os erros das duas regras diminuem.
+A partir de $n=50$, Simpson apresenta resultados
+consideravelmente mais precisos que os Trapézios. A Figura 3
+mostra a redução dos erros absolutos em função do passo,
+evidenciando a convergência mais rápida de Simpson quando a
+malha representa adequadamente as oscilações da função.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figuras/sonserina_convergencia.png}
+\caption{Convergência dos erros absolutos das regras compostas em função do passo.}
+\label{fig:convergencia}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+Os resultados mostram que a ordem teórica de precisão, por si
+só, não garante uma boa aproximação. A escolha do tamanho do
+passo também deve considerar as características da função,
+especialmente a presença de oscilações.

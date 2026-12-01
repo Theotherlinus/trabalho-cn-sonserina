@@ -1,0 +1,29 @@
+\section{Conclusões}
+
+Os métodos numéricos implementados permitiram resolver os dois
+desafios atribuídos à Casa Sonserina. No problema de crescimento
+das plantas mágicas, o modelo logístico foi aproximado pelos
+métodos de Euler e Runge--Kutta de quarta ordem. O RK4 apresentou
+maior precisão para o mesmo tamanho de passo, estimando que a
+população atinge 90\% da capacidade da estufa em aproximadamente
+6,43 dias, valor próximo da referência de 6,4271 dias.
+
+A comparação também confirmou a influência da ordem de precisão
+na convergência. Enquanto o erro de Euler diminui
+aproximadamente de forma linear com o passo, o RK4 apresenta
+uma redução mais acentuada, compatível com seu comportamento
+de quarta ordem.
+
+No cálculo da área do Lago Negro, as regras compostas dos
+Trapézios e de Simpson convergiram para aproximadamente
+2013,08 m$^2$. Simpson apresentou maior precisão quando a
+malha foi suficientemente refinada. Entretanto, o resultado
+obtido com $n=10$, cujo erro foi superior ao dos Trapézios,
+demonstrou que uma discretização insuficiente pode comprometer
+a aproximação.
+
+Por fim, a comparação com os valores de referência permitiu
+avaliar os erros e verificar o comportamento dos métodos.
+Os resultados reforçam a importância de considerar tanto a
+ordem de precisão quanto as características do problema na
+escolha do método numérico e do tamanho do passo.

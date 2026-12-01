@@ -1,0 +1,50 @@
+\documentclass[article]{ufsj-abntex2}
+\usepackage{amsmath}
+
+\titulo{Solução numérica dos desafios da Casa Sonserina no
+Torneio Tribruxo: crescimento de plantas mágicas e
+área do Lago Negro}
+
+\autor{
+Gustavo Canavese Bicalho,
+João Pedro Cardoso Fernandes Nascimento, \and
+José Renato Rodrigues Alcino de Souza,
+Lívia Maia Claudio e \and
+Samuel Cristian Amaral das Neves
+\thanks{Trabalho apresentado à disciplina de Cálculo Numérico,
+ministrada pela Profa. Michelli Marlane Silva Loureiro,
+no Departamento de Ciência da Computação da Universidade
+Federal de São João del-Rei (UFSJ), São João del-Rei, MG, Brasil.}
+}
+
+\data{2026}
+
+\addbibresource{bibliografia.bib}
+
+\begin{document}
+
+\maketitle
+
+\begin{resumo}
+Este artigo apresenta a solução numérica de dois desafios do
+Torneio Tribruxo atribuídos à Casa Sonserina. O crescimento de
+plantas mágicas é modelado por uma equação logística e aproximado
+pelos métodos de Euler e Runge--Kutta de quarta ordem (RK4).
+A área de uma região do Lago Negro é estimada pelas regras
+compostas dos Trapézios e de Simpson. Os resultados são comparados
+entre si e com valores de referência, permitindo avaliar a
+influência do passo e a precisão de cada método. A população atinge
+90\% da capacidade da estufa em aproximadamente 6,43 dias, e a área
+estimada é de 2013,08 m$^2$. As comparações mostram que RK4 e
+Simpson são mais precisos em malhas adequadas, enquanto uma
+discretização grosseira pode comprometer a aproximação.
+
+\textbf{Palavras-chave:} métodos numéricos. equações diferenciais
+ordinárias. integração numérica. método de Euler. regra de Simpson.
+\end{resumo}
+
+\input{capitulo1}
+
+\elementospostextuais
+
+\end{document}

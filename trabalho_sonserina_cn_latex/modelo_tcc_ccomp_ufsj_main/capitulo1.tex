@@ -1,0 +1,28 @@
+\section{Introdução}
+
+No Torneio Tribruxo, cada casa recebeu problemas que exigem
+modelagem matemática e aproximação numérica. À Sonserina foram
+destinados o Desafio 3, sobre a expansão de plantas mágicas em uma
+estufa, e o Desafio 8, que solicita a área de uma região de
+fronteira irregular às margens do Lago Negro. O primeiro problema
+é descrito por uma equação diferencial ordinária (EDO), enquanto
+o segundo envolve uma integral definida.
+
+O objetivo deste trabalho é implementar métodos numéricos para
+estimar a população de plantas ao longo do tempo, determinar
+quando ela alcança 90\% da capacidade da estufa e calcular a área
+da região do lago. Para isso, são utilizados os métodos de Euler e
+Runge--Kutta de quarta ordem (RK4), no problema de crescimento
+populacional, e as regras compostas dos Trapézios e de Simpson,
+no cálculo da área. Os resultados são comparados entre si e com
+valores de referência, permitindo avaliar os erros e a
+convergência dos métodos.
+
+A implementação foi desenvolvida em Python, utilizando NumPy
+para os cálculos numéricos e Matplotlib para a geração dos gráficos
+\cite{harris2020,hunter2007}. O código-fonte e as figuras
+produzidas acompanham este artigo.
+
+\input{capitulo2}
+\input{capitulo3}
+\input{capitulo4}
